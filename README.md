@@ -2,7 +2,7 @@
 
 用[同一份英文提示词](PROMPT.md)对比四个版本生成的实时 3D 城市。点击预览图即可进入对应的作品，建议使用支持 WebGL 2 的浏览器。
 
-| Codex | Gemini 4 Helium High | Gemini 4 Neon High | Claude Opus 5.5 High |
+| GPT 6.3 Astra High | Gemini 4 Helium High | Gemini 4 Neon High | Claude Opus 5.5 High |
 | :---: | :---: | :---: | :---: |
 | [![AERIS 全景](previews/codex.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/) | [![Aurelia 全景](previews/helium.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/helium/) | [![Aethelgard 全景](previews/neon.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/neon/) | [![云上之城全景](previews/claude.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/claude/) |
 | **AERIS** | **Aurelia** | **Aethelgard** | **云上之城** |
@@ -21,7 +21,7 @@
 | [PROMPT.md](PROMPT.md) | 英文评测提示词原文，可复制给其他模型 |
 | [models/](models/) | 按模型和版本分组的源码、依赖配置、启动脚本和操作指南 |
 | [previews/](previews/) | 四个版本的浏览器实拍截图 |
-| [docs/](docs/) | GitHub Pages 发布目录，根页面保留 Codex 原有链接，Claude 和两个 Gemini 版本分别使用独立子目录 |
+| [docs/](docs/) | GitHub Pages 发布目录，根页面对应 GPT 6.3 Astra High，Claude 和两个 Gemini 版本分别使用独立子目录 |
 
 ## 更新在线版本
 
@@ -29,7 +29,7 @@
 
 | 版本 | 操作 | 发布位置 |
 | --- | --- | --- |
-| [Codex](models/codex/) | 依次运行 `npm install`、`npm test` 和 `npm run build`，构建脚本直接写入目标文件 | [docs/index.html](docs/index.html) |
+| [GPT 6.3 Astra High](models/codex/) | 依次运行 `npm install`、`npm test` 和 `npm run build`，构建脚本直接写入目标文件 | [docs/index.html](docs/index.html) |
 | [Gemini 4 Helium High](models/gemini-4-helium-high/) | 将 `index.html`、`styles.css`、`src/`、`vendor/` 和 `THREE-LICENSE.txt` 原样同步到发布目录 | [docs/helium/](docs/helium/) |
 | [Gemini 4 Neon High](models/gemini-4-neon-high/) | 运行 `npm ci` 和 `npm run build`，将 `dist/` 内的文件及项目的 `THREE-LICENSE.txt` 同步到发布目录 | [docs/neon/](docs/neon/) |
 | [Claude Opus 5.5 High](models/claude-opus-5-5-high/) | 依次运行 `npm ci`、`npm test` 和 `npm run build`，将 `dist/` 内的文件及项目的 `THREE-LICENSE.txt` 同步到发布目录 | [docs/claude/](docs/claude/) |

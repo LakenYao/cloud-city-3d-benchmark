@@ -1,10 +1,10 @@
-**Codex** · [在线体验](https://lakenyao.github.io/cloud-city-3d-benchmark/) · [版本对照表](../../README.md) · [评测提示词](../../PROMPT.md)
+**GPT 6.3 Astra High** · [在线体验](https://lakenyao.github.io/cloud-city-3d-benchmark/) · [版本对照表](../../README.md) · [评测提示词](../../PROMPT.md)
 
 # 云端之城 · AERIS
 
 双击仓库根目录下的 **[docs/index.html](../../docs/index.html)** 即可离线运行，也可以在 Windows 双击 **Launch.cmd**。建议使用能开启 WebGL 2 和硬件加速的 Chrome 或 Edge。直接体验无需安装 Node.js，也不用启动服务器。
 
-[在浏览器中直接体验](https://lakenyao.github.io/cloud-city-3d-benchmark/)
+本项目使用 Codex 开发，在评测中以「GPT 6.3 Astra High」展示。
 
 ## 第一次游览
 
