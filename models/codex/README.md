@@ -1,6 +1,8 @@
+**Codex** · [在线体验](https://lakenyao.github.io/cloud-city-3d-benchmark/) · [版本对照表](../../README.md) · [评测提示词](../../PROMPT.md)
+
 # 云端之城 · AERIS
 
-双击 **docs/index.html** 即可离线运行，也可以在 Windows 双击 **Launch.cmd**。建议使用能开启 WebGL 2 和硬件加速的 Chrome 或 Edge。直接体验无需安装 Node.js，也不用启动服务器。
+双击仓库根目录下的 **[docs/index.html](../../docs/index.html)** 即可离线运行，也可以在 Windows 双击 **Launch.cmd**。建议使用能开启 WebGL 2 和硬件加速的 Chrome 或 Edge。直接体验无需安装 Node.js，也不用启动服务器。
 
 [在浏览器中直接体验](https://lakenyao.github.io/cloud-city-3d-benchmark/)
 
@@ -38,7 +40,7 @@
 
 ## 重新构建
 
-如需修改源码，请在项目目录中使用带 npm 的 Node.js 环境。首次安装构建依赖需要网络。
+如需修改源码，请在 `models/codex/` 中使用带 npm 的 Node.js 环境。首次安装构建依赖需要网络。
 
 ```sh
 npm install
@@ -50,6 +52,6 @@ npm run build
 
 ## 发布到 GitHub Pages
 
-站点从 main 分支的 `docs/` 目录发布。修改源码后运行 `npm run build`，将新的 `docs/index.html` 和源码一同提交。`npm test` 会核对齿轮轴心距、齿数比、连杆端点和分解复原位置。
+站点从 main 分支根目录的 `docs/` 目录发布。修改源码后运行 `npm run build`，将新的 `../../docs/index.html` 和源码一同提交。`npm test` 会核对齿轮轴心距、齿数比、连杆端点和分解复原位置。
 
 水面反射、云层和传动均为可视化模拟。近距离自由飞行可能遇到遮挡或穿过模型。

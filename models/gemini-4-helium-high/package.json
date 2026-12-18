@@ -1,0 +1,19 @@
+{
+  "name": "aurelia-city-above-the-clouds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The City Above the Clouds (Aurelia) — Real-time procedural 3D floating clockwork civilization built with Three.js and WebGL 2.",
+  "scripts": {
+    "dev": "vite --port 8085",
+    "build": "vite build",
+    "preview": "vite preview --port 8085",
+    "serve": "python -m http.server 8085"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The City Above the Clouds</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23161d27' stroke='%23d9b26a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f2cf88'/%3E%3Cpath d='M16 6v10l6 4' fill='none' stroke='%23f2cf88' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Elegant Loading Overlay -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-emblem">
+        <svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="40" cy="40" r="24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <circle cx="40" cy="40" r="5" fill="currentColor"/>
+          <path d="M40 8 L43 18 L40 16 L37 18 Z" fill="currentColor"/>
+          <path d="M40 72 L43 62 L40 64 L37 62 Z" fill="currentColor"/>
+          <path d="M8 40 L18 43 L16 40 L18 37 Z" fill="currentColor"/>
+          <path d="M72 40 L62 43 L64 40 L62 37 Z" fill="currentColor"/>
+          <line x1="40" y1="40" x2="40" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="40" y1="40" x2="53" y2="46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="loading-title">THE CITY ABOVE THE CLOUDS</h1>
+      <p class="loading-sub" id="loading-status">Calibrating chronometer &amp; assembling floating archipelago…</p>
+      <div class="loading-bar"><div class="loading-bar-fill" id="loading-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Main Interactive UI Layer -->
+  <div id="hud-root" class="hud-root">
+    <!-- Top Left Title & Time Readout -->
+    <header class="hud-header glass-pill">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">THE CITY ABOVE THE CLOUDS</div>
+          <div class="brand-meta">
+            <span id="hud-time-text">16:45</span>
+            <span class="sep">·</span>
+            <span id="hud-phase-text">Golden Hour</span>
+            <span class="sep">·</span>
+            <span id="hud-weather-text">Clear</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Right Utility Actions -->
+    <nav class="hud-actions">
+      <button class="icon-btn glass-pill" id="btn-tour" title="Cinematic Tour (T)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>Tour</span>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-explode" title="Exploded Engine View (E)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M12 7l4 2.5v5L12 17l-4-2.5v-5L12 7z"/></svg>
+        <span>Explode</span>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-audio" title="Toggle Audio (M)">
+        <svg id="icon-audio-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg id="icon-audio-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-screenshot" title="Capture Screenshot (P)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-stats" title="Developer Stats (S)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-fullscreen" title="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-hide-ui" title="Presentation Mode (H)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button class="icon-btn glass-pill" id="btn-lang" title="Switch Language / 切换语言 (L)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg>
+        <span id="lbl-lang-btn">中文</span>
+      </button>
+      <button class="icon-btn glass-pill primary-toggle" id="btn-panel" title="Toggle Controls (C)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+        <span>Controls</span>
+      </button>
+    </nav>
+
+    <!-- Collapsible Right Control Drawer -->
+    <aside id="control-panel" class="control-panel glass-panel collapsed">
+      <div class="panel-header">
+        <h2>OBSERVATORY CONTROLS</h2>
+        <button id="btn-panel-close" class="tiny-btn" title="Close">✕</button>
+      </div>
+      <div class="panel-scroll">
+        <section class="panel-section">
+          <h3>Atmosphere &amp; Time</h3>
+          <label class="ctrl-row">
+            <span>Time of Day</span>
+            <strong id="val-time">16:45</strong>
+          </label>
+          <input type="range" id="ctrl-time" min="0" max="24" step="0.05" value="16.75" />
+
+          <label class="ctrl-row">
+            <span>Cycle Speed</span>
+            <strong id="val-cycle">1.0×</strong>
+          </label>
+          <input type="range" id="ctrl-cycle" min="0" max="6" step="0.1" value="0.6" />
+
+          <label class="ctrl-row"><span>Weather</span></label>
+          <div class="seg-group" id="ctrl-weather">
+            <button data-weather="clear" class="active">Clear</button>
+            <button data-weather="overcast">Overcast</button>
+            <button data-weather="rain">Rain</button>
+            <button data-weather="snow">Snow</button>
+          </div>
+
+          <label class="ctrl-row">
+            <span>Wind Strength</span>
+            <strong id="val-wind">0.65</strong>
+          </label>
+          <input type="range" id="ctrl-wind" min="0" max="2" step="0.05" value="0.65" />
+
+          <label class="ctrl-row">
+            <span>Exposure / Light</span>
+            <strong id="val-exposure">1.15</strong>
+          </label>
+          <input type="range" id="ctrl-exposure" min="0.7" max="1.65" step="0.05" value="1.15" />
+        </section>
+
+        <section class="panel-section">
+          <h3>Mechanics &amp; Simulation</h3>
+          <label class="ctrl-row">
+            <span>Engine Speed</span>
+            <strong id="val-engine">1.0×</strong>
+          </label>
+          <input type="range" id="ctrl-engine" min="0" max="3" step="0.05" value="1.0" />
+
+          <label class="ctrl-row">
+            <span>World Anim Speed</span>
+            <strong id="val-anim">1.0×</strong>
+          </label>
+          <input type="range" id="ctrl-anim" min="0" max="2.5" step="0.05" value="1.0" />
+
+          <label class="ctrl-row">
+            <span>Exploded Engine View</span>
+            <strong id="val-explode">0%</strong>
+          </label>
+          <input type="range" id="ctrl-explode" min="0" max="1" step="0.01" value="0" />
+        </section>
+
+        <section class="panel-section">
+          <h3>Graphics &amp; Audio</h3>
+          <label class="ctrl-row"><span>Quality Preset</span></label>
+          <div class="seg-group" id="ctrl-quality">
+            <button data-quality="performance">Perf</button>
+            <button data-quality="balanced" class="active">Balanced</button>
+            <button data-quality="cinematic">Cinematic</button>
+          </div>
+
+          <label class="ctrl-row">
+            <span>Sound Volume</span>
+            <strong id="val-volume">45%</strong>
+          </label>
+          <input type="range" id="ctrl-volume" min="0" max="1" step="0.01" value="0.45" />
+        </section>
+
+        <section class="panel-section">
+          <h3>Experience</h3>
+          <div class="btn-grid">
+            <button id="btn-chime" class="action-btn">Ring Clock Bell</button>
+            <button id="btn-reset" class="action-btn">Reset All (R)</button>
+          </div>
+          <p class="hint-text">Click landmarks, airships, train, or engine parts to inspect. Drag to orbit · Scroll to zoom · Right-drag to pan.</p>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Bottom Camera Preset Dock -->
+    <div class="camera-dock glass-pill" id="camera-dock">
+      <button data-cam="hero" class="active">Hero</button>
+      <button data-cam="aerial">Aerial</button>
+      <button data-cam="clock">Clock Tower</button>
+      <button data-cam="street">Street</button>
+      <button data-cam="engine">Engine Heart</button>
+      <button data-cam="underside">Underside</button>
+      <button data-cam="observatory">Orrery Islet</button>
+      <button id="btn-cam-reset" title="Reset Camera (R)">Reset</button>
+    </div>
+
+    <!-- Cinematic Tour Caption -->
+    <div id="tour-banner" class="tour-banner glass-pill" hidden>
+      <span class="tour-dot"></span>
+      <span id="tour-label">Sequence 1 / 6 — Emerging Through the Clouds</span>
+      <button id="btn-tour-stop" class="tiny-btn">Stop</button>
+    </div>
+
+    <!-- Contextual Selection Panel -->
+    <div id="selection-card" class="selection-card glass-panel" hidden>
+      <div class="sel-header">
+        <span class="sel-category" id="sel-category">LANDMARK</span>
+        <button id="sel-close" class="tiny-btn" title="Close &amp; Return">✕</button>
+      </div>
+      <h3 id="sel-title">Grand Chronos Tower</h3>
+      <p id="sel-desc">The beating heart of Aurelia's horizon.</p>
+      <div class="sel-specs" id="sel-specs"></div>
+      <div class="sel-actions">
+        <button id="sel-back" class="action-btn">← Return View</button>
+        <button id="sel-explode" class="action-btn" hidden>Inspect Exploded</button>
+      </div>
+    </div>
+
+    <!-- Live Measured Performance Stats Panel -->
+    <div id="stats-panel" class="stats-panel glass-panel" hidden>
+      <div class="stats-title">LIVE TELEMETRY</div>
+      <div class="stats-grid">
+        <span>FPS</span><strong id="st-fps">—</strong>
+        <span>Frame Time</span><strong id="st-ms">—</strong>
+        <span>Draw Calls</span><strong id="st-calls">—</strong>
+        <span>Triangles</span><strong id="st-tris">—</strong>
+        <span>Active Objects</span><strong id="st-objs">—</strong>
+        <span>Geometries</span><strong id="st-geos">—</strong>
+        <span>Textures</span><strong id="st-texs">—</strong>
+        <span>Preset</span><strong id="st-preset">Balanced</strong>
+        <span>Engine RPM</span><strong id="st-rpm">—</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Show-UI Pill in Presentation Mode -->
+  <button id="btn-show-ui" class="show-ui-fab glass-pill" hidden>Show UI (H)</button>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -11,5 +11,5 @@ const license=fs.readFileSync('node_modules/three/LICENSE','utf8');
 const html = fs
   .readFileSync('src/page.html', 'utf8')
   .replace('/*CITY*/', () => js.replaceAll('</script', '<\\/script'));
-fs.mkdirSync('docs', { recursive: true });
-fs.writeFileSync('docs/index.html', html.replace('</head>', '<!--\n'+license+'\n-->\n</head>'));
+fs.mkdirSync('../../docs', { recursive: true });
+fs.writeFileSync('../../docs/index.html', html.replace('</head>', '<!--\n'+license+'\n-->\n</head>'));

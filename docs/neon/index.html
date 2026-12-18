@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The City Above the Clouds — Aethelgard 3D Experience</title>
+  <script type="module" crossorigin src="./assets/index-2LN6CWY1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CySStcUT.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dt7jftdH.css">
+</head>
+<body>
+  <div id="canvas-container" aria-label="Interactive 3D viewport of The City Above the Clouds"></div>
+
+  <!-- Minimalist Loading Curtain -->
+  <div id="loading-screen">
+    <div class="loader-crest">
+      <div class="loader-ring outer"></div>
+      <div class="loader-ring inner"></div>
+      <span class="loader-emblem">✦</span>
+    </div>
+    <h1 class="loader-title" data-i18n="brandTitle">THE CITY ABOVE THE CLOUDS</h1>
+    <p class="loader-subtitle" id="loading-status" data-i18n="loadingDefault">Forging procedural world &amp; chronometer engine…</p>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loading-progress"></div>
+    </div>
+  </div>
+
+  <!-- Presentation Mode Restore Pill (shown only when UI is hidden) -->
+  <button id="restore-ui-btn" class="floating-pill hidden" data-i18n-title="hideUiTip" title="Show Interface (H)">
+    <span data-i18n="showUi">Show UI</span>
+    <kbd>H</kbd>
+  </button>
+
+  <!-- Main HUD Overlay -->
+  <div id="hud-root">
+    <!-- Top-Left Title & Atmospheric Readout -->
+    <header class="hud-brand">
+      <div class="brand-title-row">
+        <span class="brand-glyph">⚙</span>
+        <div>
+          <h1 class="brand-title" data-i18n="brandTitle">THE CITY ABOVE THE CLOUDS</h1>
+          <p class="brand-sub" data-i18n="brandSub">Aethelgard Chrono-Aether Citadel</p>
+        </div>
+      </div>
+      <div class="brand-telemetry">
+        <span id="hud-clock">06:45</span>
+        <span class="sep">·</span>
+        <span id="hud-phase">Golden Sunrise</span>
+        <span class="sep">·</span>
+        <span id="hud-weather-label">Clear Skies</span>
+      </div>
+    </header>
+
+    <!-- Active Tour Banner -->
+    <div id="tour-banner" class="tour-banner hidden">
+      <span class="tour-dot"></span>
+      <span id="tour-seq-label">Sequence 1/6 — Emerging Through the Clouds</span>
+      <button id="tour-stop-btn" class="mini-btn" data-i18n="stopTour">Stop Tour</button>
+    </div>
+
+    <!-- Top-Right Quick Action Bar -->
+    <nav class="hud-quickbar" aria-label="Quick actions">
+      <button id="btn-lang" class="icon-btn lang-btn" data-i18n-title="langTip" title="Switch Language (L)">
+        <span class="ico">🌐</span><span id="lbl-lang" data-i18n="langBtn">中文</span>
+      </button>
+      <button id="btn-tour" class="icon-btn" data-i18n-title="tourTip" title="Toggle Cinematic Tour (T)">
+        <span class="ico">🎬</span><span class="lbl" data-i18n="tour">Tour</span>
+      </button>
+      <button id="btn-explode" class="icon-btn" data-i18n-title="explodeTip" title="Exploded Engine View (E)">
+        <span class="ico">⚙</span><span class="lbl" data-i18n="explode">Explode</span>
+      </button>
+      <button id="btn-audio" class="icon-btn" data-i18n-title="soundTip" title="Toggle Audio (M)">
+        <span class="ico" id="ico-audio">🔇</span><span class="lbl" data-i18n="sound">Sound</span>
+      </button>
+      <button id="btn-screenshot" class="icon-btn" data-i18n-title="screenshotTip" title="Capture Screenshot (P)">
+        <span class="ico">📷</span>
+      </button>
+      <button id="btn-stats" class="icon-btn" data-i18n-title="statsTip" title="Performance Stats (F)">
+        <span class="ico">📊</span>
+      </button>
+      <button id="btn-fullscreen" class="icon-btn" data-i18n-title="fullscreenTip" title="Fullscreen">
+        <span class="ico">⛶</span>
+      </button>
+      <button id="btn-hide-ui" class="icon-btn" data-i18n-title="hideUiTip" title="Presentation Mode / Hide UI (H)">
+        <span class="ico">👁</span>
+      </button>
+      <button id="btn-panel-toggle" class="icon-btn accent" data-i18n-title="controlsTip" title="Toggle Controls Panel (C)">
+        <span class="ico">☰</span><span class="lbl" data-i18n="controls">Controls</span>
+      </button>
+    </nav>
+
+    <!-- Bottom-Left Camera Presets Strip -->
+    <div class="hud-cam-bar" role="group" aria-label="Camera modes">
+      <button class="cam-pill active" data-cam="orbit" data-i18n="camOrbit" data-i18n-title="camOrbitTip" title="Free Orbit (1)">Orbit</button>
+      <button class="cam-pill" data-cam="overview" data-i18n="camOverview" data-i18n-title="camOverviewTip" title="Aerial Overview (2)">Overview</button>
+      <button class="cam-pill" data-cam="ground" data-i18n="camStreet" data-i18n-title="camStreetTip" title="Street Level (3)">Street</button>
+      <button class="cam-pill" data-cam="underside" data-i18n="camEngine" data-i18n-title="camEngineTip" title="Underside Engine Inspection (4)">Engine</button>
+      <button class="cam-pill" data-cam="airship" data-i18n="camAirship" data-i18n-title="camAirshipTip" title="Follow Airship (5)">Airship</button>
+      <button class="cam-pill" id="btn-cam-reset" data-i18n="camReset" data-i18n-title="camResetTip" title="Reset Camera (R)">↺ Reset</button>
+    </div>
+
+    <!-- Contextual Selection Info Card -->
+    <aside id="selection-card" class="selection-card hidden" aria-live="polite">
+      <div class="sel-header">
+        <span id="sel-category" class="sel-badge">LANDMARK</span>
+        <button id="sel-close" class="sel-close" data-i18n-title="selCloseTip" title="Close (Esc)">✕</button>
+      </div>
+      <h2 id="sel-title" class="sel-title">Grand Horologium</h2>
+      <p id="sel-desc" class="sel-desc"></p>
+      <div id="sel-specs" class="sel-specs"></div>
+      <div class="sel-actions">
+        <button id="sel-return" class="primary-btn" data-i18n="selReturn">← Return to Previous View</button>
+      </div>
+    </aside>
+
+    <!-- Live Measured Performance Stats Panel -->
+    <aside id="stats-panel" class="stats-panel hidden" aria-label="Performance Statistics">
+      <div class="stats-title">
+        <span data-i18n="statsTitle">TELEMETRY</span>
+        <span id="stat-preset-badge" class="stats-badge">Balanced</span>
+      </div>
+      <div class="stats-grid">
+        <span data-i18n="statFps">FPS</span><strong id="stat-fps">--</strong>
+        <span data-i18n="statMs">Frame Time</span><strong id="stat-ms">-- ms</strong>
+        <span data-i18n="statCalls">Draw Calls</span><strong id="stat-calls">--</strong>
+        <span data-i18n="statTris">Triangles</span><strong id="stat-tris">--</strong>
+        <span data-i18n="statMeshes">Active Meshes</span><strong id="stat-objects">--</strong>
+        <span data-i18n="statGeoms">Geometries</span><strong id="stat-geoms">--</strong>
+        <span data-i18n="statTexs">Textures</span><strong id="stat-texs">--</strong>
+      </div>
+    </aside>
+
+    <!-- Collapsible Control Drawer -->
+    <aside id="control-drawer" class="control-drawer collapsed" aria-label="Simulation Controls">
+      <div class="drawer-scroll">
+        <section class="ctrl-section">
+          <h3 class="ctrl-heading" data-i18n="secAtmosphere">Atmosphere &amp; Time</h3>
+          <div class="ctrl-row">
+            <label for="ctrl-time" data-i18n="lblTimeOfDay">Time of Day</label>
+            <span class="ctrl-val" id="val-time">06:45</span>
+          </div>
+          <input type="range" id="ctrl-time" min="0" max="24" step="0.02" value="6.75" />
+
+          <div class="ctrl-row">
+            <label for="ctrl-time-speed" data-i18n="lblDayNightSpeed">Day-Night Speed</label>
+            <span class="ctrl-val" id="val-time-speed">0.6×</span>
+          </div>
+          <input type="range" id="ctrl-time-speed" min="0" max="20" step="0.1" value="0.6" />
+
+          <div class="ctrl-row">
+            <label data-i18n="lblWeather">Weather</label>
+          </div>
+          <div class="segmented" id="ctrl-weather">
+            <button data-weather="clear" class="active" data-i18n="weatherBtnClear">Clear</button>
+            <button data-weather="overcast" data-i18n="weatherBtnOvercast">Overcast</button>
+            <button data-weather="rain" data-i18n="weatherBtnRain">Rain</button>
+            <button data-weather="snow" data-i18n="weatherBtnSnow">Snow</button>
+          </div>
+
+          <div class="ctrl-row">
+            <label for="ctrl-wind" data-i18n="lblWind">Wind Strength</label>
+            <span class="ctrl-val" id="val-wind">45%</span>
+          </div>
+          <input type="range" id="ctrl-wind" min="0" max="2" step="0.02" value="0.9" />
+
+          <div class="ctrl-row">
+            <label for="ctrl-exposure" data-i18n="lblExposure">Lighting Exposure</label>
+            <span class="ctrl-val" id="val-exposure">1.05</span>
+          </div>
+          <input type="range" id="ctrl-exposure" min="0.6" max="1.6" step="0.02" value="1.05" />
+        </section>
+
+        <section class="ctrl-section">
+          <h3 class="ctrl-heading" data-i18n="secEngine">Chrono-Aether Engine</h3>
+          <div class="ctrl-row">
+            <label for="ctrl-engine-speed" data-i18n="lblEngineSpeed">Engine Speed</label>
+            <span class="ctrl-val" id="val-engine-speed">1.00×</span>
+          </div>
+          <input type="range" id="ctrl-engine-speed" min="0" max="3" step="0.02" value="1.0" />
+
+          <div class="ctrl-row">
+            <label for="ctrl-explode" data-i18n="lblExplode">Exploded Assembly</label>
+            <span class="ctrl-val" id="val-explode">0%</span>
+          </div>
+          <input type="range" id="ctrl-explode" min="0" max="1" step="0.01" value="0" />
+
+          <div class="ctrl-row">
+            <label for="ctrl-anim-speed" data-i18n="lblWorldSpeed">World Speed</label>
+            <span class="ctrl-val" id="val-anim-speed">1.00×</span>
+          </div>
+          <input type="range" id="ctrl-anim-speed" min="0" max="2.5" step="0.05" value="1.0" />
+        </section>
+
+        <section class="ctrl-section">
+          <h3 class="ctrl-heading" data-i18n="secRenderSound">Rendering &amp; Sound</h3>
+          <div class="ctrl-row">
+            <label data-i18n="lblQuality">Graphics Preset</label>
+          </div>
+          <div class="segmented" id="ctrl-quality">
+            <button data-quality="performance" data-i18n="qualityBtnPerf">Perf</button>
+            <button data-quality="balanced" class="active" data-i18n="qualityBtnBalanced">Balanced</button>
+            <button data-quality="cinematic" data-i18n="qualityBtnCinematic">Cinematic</button>
+          </div>
+
+          <div class="ctrl-row">
+            <label for="ctrl-volume" data-i18n="lblVolume">Sound Volume</label>
+            <span class="ctrl-val" id="val-volume">65%</span>
+          </div>
+          <input type="range" id="ctrl-volume" min="0" max="1" step="0.02" value="0.65" />
+        </section>
+
+        <section class="ctrl-section">
+          <h3 class="ctrl-heading" data-i18n="secShortcuts">Shortcuts &amp; Actions</h3>
+          <div class="shortcut-grid">
+            <span><kbd>1–5</kbd><span data-i18n="scCameras">Cameras</span></span>
+            <span><kbd>T</kbd><span data-i18n="scTour">Tour</span></span>
+            <span><kbd>E</kbd><span data-i18n="scExplode">Explode</span></span>
+            <span><kbd>R</kbd><span data-i18n="scResetCam">Reset Cam</span></span>
+            <span><kbd>M</kbd><span data-i18n="scMute">Mute</span></span>
+            <span><kbd>F</kbd><span data-i18n="scStats">Stats</span></span>
+            <span><kbd>H</kbd><span data-i18n="scHideUi">Hide UI</span></span>
+            <span><kbd>P</kbd><span data-i18n="scPhoto">Photo</span></span>
+            <span><kbd>L</kbd><span data-i18n="scLang">中/EN</span></span>
+          </div>
+          <p class="hint-text" data-i18n="hintInteract">Click any landmark, airship, or underside engine assembly to inspect it up close.</p>
+          <button id="btn-reset-all" class="danger-btn" data-i18n="btnResetAll">Reset Entire Experience</button>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+</body>
+</html>
