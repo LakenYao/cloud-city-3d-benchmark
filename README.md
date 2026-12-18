@@ -2,6 +2,8 @@
 
 用[同一份英文提示词](PROMPT.md)对比五个版本生成的实时 3D 城市。点击预览图即可进入对应的作品，建议使用支持 WebGL 2 的浏览器。
 
+**[查看五模型横评与排名](https://lakenyao.github.io/cloud-city-3d-benchmark/review/)** · 12 项评分、6 组视角对照、30 张实测截图和帧率数据
+
 | GPT 6.3 Astra High | Gemini 4 Helium High | Gemini 4 Neon High | Claude Opus 5.5 High | DeepSeek V4.1 Flash 1214 |
 | :---: | :---: | :---: | :---: | :---: |
 | [![AERIS 全景](previews/codex.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/) | [![Aurelia 全景](previews/helium.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/helium/) | [![Aethelgard 全景](previews/neon.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/neon/) | [![云上之城全景](previews/claude.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/claude/) | [![DeepSeek 版 Aurelia 全景](previews/deepseek.jpg)](https://lakenyao.github.io/cloud-city-3d-benchmark/deepseek/) |
