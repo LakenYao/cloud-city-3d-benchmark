@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云端之城 · The City Above the Clouds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#619ace;color:#fff;font:14px/1.54 "Microsoft YaHei UI","PingFang SC",sans-serif;user-select:none}canvas{display:block;touch-action:none}
+#ui{pointer-events:none;position:fixed;inset:0;z-index:3;background:linear-gradient(#14243c36,transparent 17%,transparent 79%,#1020354a)}
+button,input,select,#settings,#info,#views,#stats{pointer-events:auto}button,select,input{font:inherit;color:inherit;cursor:pointer}button{background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:50px;padding:0;transition:.22s}button:hover{background:#ffffff27}button:focus-visible{outline:2px solid #ffdf94}button:active{transform:scale(.96)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass,#views,#settings,#info,#stats{background:#14293bdb;box-shadow:0 6px 25px #12212f21,inset 0 0 0 1px #ffffff31;backdrop-filter:blur(18px)}
+[hidden]{display:none!important}
+#brand{position:absolute;top:32px;left:40px;color:#fffef6;text-shadow:0 2px 14px #12233759}
+#brand .kicker{font:600 10px/1 Georgia,serif;letter-spacing:3.2px;display:flex;align-items:center;gap:10px;color:#ffedc9}
+#brand .kicker i{height:1px;width:32px;background:currentColor}
+h1{font:normal clamp(32px,3.35vw,55px)/1.24 "STKaiti","KaiTi","Songti SC","SimSun",serif;margin:10px 0 7px;letter-spacing:.16em}
+#brand small{font:11px/1.2 Georgia,serif;letter-spacing:2.28px}
+#actions{position:absolute;right:32px;top:30px;display:flex;gap:9px}
+.round{width:43px;height:43px}.on,.active{background:#ffe3a9!important;color:#233345!important}
+#views{display:flex;gap:4px;border-radius:60px;padding:6px;position:absolute;bottom:30px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#views button{padding:0 17px;height:42px;font-size:13px;letter-spacing:1px}
+#views button svg{width:18px}#views i{height:21px;border-left:1px solid #ffffff42;align-self:center;margin:0 3px}
+#time{position:absolute;bottom:32px;left:35px;display:flex;gap:14px;align-items:center;justify-content:flex-start;text-shadow:0 1px 8px #0c203991;padding:4px 7px;border-radius:14px}
+#time svg{width:29px;height:29px;stroke-width:1.35;color:#fff0c2}
+#hour{font:26px/1.2 Georgia;letter-spacing:1px}#condition{font-size:12px;letter-spacing:2px;display:block;text-align:left}
+#help{position:absolute;bottom:45px;right:36px;letter-spacing:1px;font-size:12px;text-shadow:0 1px 5px #142e48}
+#help b{font-weight:400;color:#ffdfab;margin:0 6px}
+#settings,#info,#stats{position:absolute;border-radius:19px;color:#f8faf7}
+#settings{right:32px;top:85px;width:317px;max-height:calc(100% - 190px);padding:19px 21px;overflow:auto;scrollbar-width:thin}
+h2{font:600 17px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:2px;margin:0;display:flex;align-items:center;justify-content:space-between}
+h2 button{width:28px;height:28px}#sliders label{display:grid;grid-template-columns:65px 1fr 47px;align-items:center;font-size:12px;gap:7px;margin:14px 0}
+input[type=range]{width:100%;margin:0;height:4px;accent-color:#ffda93}output{text-align:right;color:#ffe5b9;font-variant-numeric:tabular-nums}
+#weather,#quality,.tools{display:flex;gap:5px;margin:14px 0}#weather button,#quality button,.tools button,#engineTools button{font-size:12px;flex:1;background:#ffffff13;height:32px;border-radius:9px}#weather button{height:54px;flex-direction:column;gap:2px}#settings footer{font-size:11px;color:#c4d4da;border-top:1px solid #ffffff2b;padding-top:11px;line-height:1.9}
+#info{width:284px;left:34px;bottom:112px;padding:18px 20px}
+#info p{font-size:13px;line-height:1.8;color:#e3eced;margin:9px 0}
+#info small{color:#ffdfab;letter-spacing:3px;font:10px Georgia}
+#engineTools{display:flex;gap:6px;margin-top:10px}#back{font-size:12px;color:#ffdfab;margin-top:4px}
+#stats{top:161px;left:36px;font:12px/1.8 Consolas,monospace;padding:13px 18px;white-space:pre}
+#notice{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#132433c9;padding:9px 18px;border-radius:30px;color:#fff4df;font-size:13px}
+#target{position:fixed;width:21px;height:21px;border:1px solid #fff2bd;border-radius:50%;box-shadow:0 0 12px #fed877;transform:translate(-50%,-50%);pointer-events:none}
+#target:after{content:'';width:7px;height:7px;border-radius:50%;background:#ffdc87;position:absolute;inset:6px}
+#boot{position:fixed;inset:0;z-index:8;display:grid;place-content:center;text-align:center;background:linear-gradient(160deg,#173954,#347583);letter-spacing:4px;font-size:16px;color:#ffe7b4}
+#boot strong{font:38px/2 KaiTi,serif;letter-spacing:8px}
+@media(max-width:1100px){#help{display:none}#views button{padding:0 12px}#time{left:20px}#brand{left:25px;top:23px}}
+@media(max-width:860px){#views{bottom:18px}#views button{padding:0 13px;flex-direction:column;font-size:11px;gap:2px;height:48px}#time{bottom:93px}#time svg{width:23px}#hour{font-size:19px}#info{bottom:148px;left:15px}#actions{right:15px;top:18px;gap:5px}.round{width:37px;height:37px}#settings{top:66px;right:12px;max-height:calc(100% - 156px)}#stats{left:15px;top:140px}}
+@media(max-width:600px){#brand{left:16px;top:22px}#brand small{font-size:8px;letter-spacing:1.05px}#brand .kicker{font-size:8px;letter-spacing:2px}h1{font-size:27px}#actions{max-width:135px;flex-wrap:wrap;justify-content:flex-end}#views{gap:0;padding:4px}#views button{padding:0 8px;min-width:48px}#notice{top:128px;white-space:nowrap}#settings{top:102px;max-height:calc(100% - 199px);width:min(317px,94vw)}#info{width:244px}#stats{top:120px}}
+@media(max-height:560px){#brand small,#brand .kicker,#help{display:none}#brand{top:5px}#actions{top:8px}#views{bottom:6px}#settings{top:55px;max-height:calc(100% - 125px)}#info{bottom:66px}#time{bottom:12px}#stats{top:66px}}
+</style></head><body>
+<div id="boot"><strong>云端之城</strong><span>正在组装浮岛与齿轮…</span></div>
+<main id="ui">
+<header id="brand"><div class="kicker">AERIS <i></i> 01</div><h1>云端之城</h1><small>THE CITY ABOVE THE CLOUDS</small></header>
+<div id="actions"></div>
+<nav id="views" aria-label="观察视角"></nav>
+<button id="time" title="调节时间与天气"><span id="weatherIcon"></span><span><span id="hour"></span><span id="condition"></span></span></button>
+<div id="help">拖动环视 <b>·</b> 滚轮缩放 <b>·</b> 点选地标</div>
+<section hidden id="settings"><h2>环境与控制<button id="close" aria-label="关闭"></button></h2>
+<div id="weather"></div><div id="sliders"></div><div id="quality"></div>
+<div class="tools"><button id="mail">跟随纸飞机 · L</button></div><div class="tools"><button id="perf">性能数据</button><button id="clear">隐藏界面</button><button id="reset">重置场景</button></div>
+<footer>左键旋转，右键平移，滚轮缩放<br>H 隐藏界面　T 巡游　E 分解　P 截图<br>空格 暂停　M 声音　R 重置　Esc 返回</footer></section>
+<section hidden id="info"><small id="index"></small><h2 id="name"></h2><p id="desc"></p><button id="back">← 返回上一视角</button><div hidden id="engineTools"><button id="explode">分解引擎</button><button id="turbo">观察涡轮</button></div></section>
+<div id="notice" hidden></div><aside id="stats" hidden></aside><div id="target" hidden></div>
+</main>
+<script>/*CITY*/</script></body></html>

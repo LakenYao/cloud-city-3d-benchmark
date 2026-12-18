@@ -1,3 +1,9 @@
+> **[Explore the city in 3D · 在线体验云端之城](https://lakenyao.github.io/cloud-city-3d-benchmark/)** · [Codex source](src/) · [Controls and build guide](GUIDE.md) · [Original prompt](PROMPT.md)
+>
+> Drag to orbit, scroll to zoom, or press **T** for a guided tour. Press **E** to inspect the engine. The scene runs in a WebGL 2 browser.
+
+---
+
 # The City Above the Clouds — Ultimate 3D Creative Benchmark
 
 You are an elite creative technologist, award-winning art director, 3D modeling artist, mechanical engineer, cinematographer, mathematics expert, and senior WebGL developer.
