@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const q = process.argv[2] ?? '0';
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--disable-dev-shm-usage'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+const errs=[]; page.on('console', m=>{ if(m.type()==='error'||m.type()==='warning') errs.push('['+m.type()+'] '+m.text().slice(0,200)); }); page.on('pageerror', e=>errs.push('[pageerror] '+e.message));
+await page.goto(`http://127.0.0.1:5173/?quality=${q}&ui=0&time=17.4`, { waitUntil:'load', timeout:120000 });
+await page.waitForFunction(()=>window.__aurelia?.ready, null, { timeout:180000 });
+await page.waitForTimeout(9000);
+const r = await page.evaluate(()=>{ const a=window.__aurelia; const s=a.snapshot(); return {preset:s.preset, quality:s.quality, resolution:s.resolution, fps:+s.fps.toFixed(2), frameMs:Math.round(s.frameMs), drawCalls:s.drawCalls, triangles:s.triangles, objects:s.objects, geometries:s.geometries, textures:s.textures, renderer:s.renderer, worldStats:a.world.stats}; });
+console.log(JSON.stringify(r));
+console.log('ERRORS('+errs.length+') ' + [...new Set(errs)].slice(0,4).join(' | '));
+await browser.close();

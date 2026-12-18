@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AURELIA — The City Above the Clouds</title>
+  <meta name="description" content="Aurelia: a living miniature civilization suspended above an endless sea of clouds, powered by a great mechanical heart." />
+  <meta name="theme-color" content="#07131a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1c26'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e3b877' stroke-width='3'/%3E%3Cpath d='M32 14v18l11 7' fill='none' stroke='%23f7d9a3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="./fonts/CormorantGaramond-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/Outfit-400.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" crossorigin src="./assets/index-CQKM6SVi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CHuRe33J.css">
+</head>
+<body class="is-loading">
+  <div id="app">
+    <canvas id="scene" aria-label="Aurelia, the city above the clouds — interactive 3D world" data-i18n-attr="aria-label:canvas.aria"></canvas>
+
+    <!-- cinematic framing bars (tour only) -->
+    <div id="cinema" aria-hidden="true"><i class="top"></i><i class="bottom"></i></div>
+
+    <!-- ===================================================== loading veil -->
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader-inner">
+        <svg class="emblem big" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="e-ring" />
+          <circle cx="60" cy="60" r="43" class="e-ring thin" stroke-dasharray="2 5.5" />
+          <g class="e-teeth">
+            <path d="M60 4v10M60 106v10M4 60h10M106 60h10M20.4 20.4l7.1 7.1M92.5 92.5l7.1 7.1M99.6 20.4l-7.1 7.1M27.5 92.5l-7.1 7.1" />
+          </g>
+          <path d="M60 34v26l17 11" class="e-hand" />
+          <circle cx="60" cy="60" r="4" class="e-hub" />
+          <path d="M28 78c8-6 14-5 20 0 6 5 12 6 20 0 6-4 11-5 24-1" class="e-cloud" />
+        </svg>
+        <p class="loader-kicker" data-i18n="loader.kicker">An interactive world</p>
+        <h1 class="loader-title" data-i18n="loader.title">Aurelia</h1>
+        <p class="loader-sub" data-i18n="loader.sub">The City Above the Clouds</p>
+        <div class="loader-bar"><i id="loaderFill"></i></div>
+        <p class="loader-note" id="loaderNote" data-i18n="loader.note">Forging brass gears and raising the island&hellip;</p>
+      </div>
+    </div>
+
+    <!-- ===================================================== top bar -->
+    <header id="topbar" class="ui-layer">
+      <div class="brand">
+        <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="e-ring" />
+          <circle cx="60" cy="60" r="43" class="e-ring thin" stroke-dasharray="2 5.5" />
+          <path d="M60 34v26l17 11" class="e-hand" />
+          <circle cx="60" cy="60" r="4" class="e-hub" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">Aurelia</span>
+          <span class="brand-sub" data-i18n="brand.sub">The City Above the Clouds</span>
+        </div>
+      </div>
+
+      <div class="status-strip" aria-live="off">
+        <span class="status-time" id="statusTime">17:24</span>
+        <i class="dot"></i>
+        <span class="status-phase" id="statusPhase">Golden Hour</span>
+        <i class="dot"></i>
+        <span class="status-weather" id="statusWeather">Clear Skies</span>
+      </div>
+
+      <nav class="top-actions" aria-label="Primary" data-i18n-attr="aria-label:top.primary">
+        <button class="tbtn accent" id="btnTour" title="Cinematic tour (Space)" aria-label="Start cinematic tour">
+          <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span>Tour</span>
+        </button>
+        <button class="tbtn" id="btnDiscover" title="Landmarks &amp; field notes (L)" aria-label="Open landmark index" data-i18n-attr="title:btn.discoverTitle;aria-label:btn.discoverAria">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.2 3.7L17 19l-5-3.1L7 19l1.2-6.3L4 9l5.8-.7z"/></svg><span data-i18n="btn.discover">Discover</span>
+        </button>
+        <button class="tbtn" id="btnStats" title="Performance statistics (P)" aria-label="Toggle performance statistics" data-i18n-attr="title:btn.statsTitle;aria-label:btn.statsAria">
+          <svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><span data-i18n="btn.stats">Stats</span>
+        </button>
+        <button class="tbtn" id="btnLang" title="切换到中文 (G)" aria-label="Switch language to Chinese">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.7 4.2 5.7 4.2 9s-1.4 6.3-4.2 9c-2.8-2.7-4.2-5.7-4.2-9S9.2 5.7 12 3z"/></svg><span id="langLabel">中文</span>
+        </button>
+        <button class="tbtn" id="btnAudio" title="Sound on / off (M)" aria-label="Toggle sound" data-i18n-attr="title:btn.audioTitle;aria-label:btn.audioAria">
+          <svg viewBox="0 0 24 24" class="ic-sound"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16 9c1.5 1.2 1.5 4.8 0 6M18.6 6.5c3 2.8 3 8.2 0 11"/></svg>
+          <svg viewBox="0 0 24 24" class="ic-mute"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+          <span id="audioLabel">Sound</span>
+        </button>
+        <button class="tbtn" id="btnShot" title="Save a screenshot (C)" aria-label="Capture screenshot" data-i18n-attr="title:btn.shotTitle;aria-label:btn.shotAria">
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.3" r="3.2"/></svg><span data-i18n="btn.shot">Capture</span>
+        </button>
+        <button class="tbtn" id="btnHide" title="Hide interface (H)" aria-label="Hide interface" data-i18n-attr="title:btn.hideTitle;aria-label:btn.hideAria">
+          <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span data-i18n="btn.hide">Hide UI</span>
+        </button>
+        <button class="tbtn" id="btnFull" title="Fullscreen (F)" aria-label="Toggle fullscreen" data-i18n-attr="title:btn.fullTitle;aria-label:btn.fullAria">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===================================================== controls panel -->
+    <button id="controlsToggle" class="ui-layer" aria-label="Toggle world controls" data-i18n-attr="aria-label:controls.toggleAria">
+      <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="8" cy="17" r="1.8"/></svg>
+      <span data-i18n="controls.toggle">Controls</span>
+    </button>
+
+    <aside id="controls" class="panel ui-layer" aria-label="World controls" data-i18n-attr="aria-label:panel.controls">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow" data-i18n="panel.atelier">Atelier</p>
+          <h2 data-i18n="panel.controls">World Controls</h2>
+        </div>
+        <span class="seed-tag" id="seedTag" title="Deterministic world seed" data-i18n-attr="title:panel.seedTitle">Seed 1847</span>
+      </div>
+      <div class="panel-scroll">
+        <section class="group">
+          <h3><span data-i18n="group.atmosphere">Atmosphere</span><i></i></h3>
+          <div class="row">
+            <label for="timeRange" data-i18n="label.time">Time of day</label>
+            <output id="timeVal">17:24</output>
+          </div>
+          <input type="range" id="timeRange" class="range time-range" min="0" max="24" step="0.01" value="17.4" aria-label="Time of day" data-i18n-attr="aria-label:label.timeAria" />
+          <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+
+          <div class="row">
+            <label for="cycleRange" data-i18n="label.cycle">Day–night cycle</label>
+            <output id="cycleVal">0.15 h/s</output>
+          </div>
+          <input type="range" id="cycleRange" class="range" min="0" max="2" step="0.01" value="0.15" aria-label="Day night cycle speed" data-i18n-attr="aria-label:label.cycleAria" />
+          <p class="hint" data-i18n="hint.cycle">Set to 0 to hold the light. At 0.15 the full day lasts about 2.5 minutes.</p>
+
+          <div class="row"><label data-i18n="label.weather">Weather</label><output id="weatherVal">Clear</output></div>
+          <div class="seg weather-seg" id="weatherSeg" role="radiogroup" aria-label="Weather" data-i18n-attr="aria-label:label.weatherAria">
+            <button data-weather="clear" class="on" role="radio" aria-checked="true" title="Clear skies" data-i18n-attr="title:weatherTitle.clear">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/></svg>
+              <span data-i18n="weather.clear">Clear</span></button>
+            <button data-weather="overcast" role="radio" aria-checked="false" title="Overcast skies" data-i18n-attr="title:weatherTitle.overcast">
+              <svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8-1.1A4.6 4.6 0 0 0 7 18z"/></svg>
+              <span data-i18n="weather.overcast">Overcast</span></button>
+            <button data-weather="rain" role="radio" aria-checked="false" title="Rain and mist" data-i18n-attr="title:weatherTitle.rain">
+              <svg viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8-1.1A4.6 4.6 0 0 0 7 15z"/><path d="M8 18l-1 2.6M12.5 18l-1 2.6M17 18l-1 2.6"/></svg>
+              <span data-i18n="weather.rain">Rain</span></button>
+            <button data-weather="snow" role="radio" aria-checked="false" title="Snowfall" data-i18n-attr="title:weatherTitle.snow">
+              <svg viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8-1.1A4.6 4.6 0 0 0 7 15z"/><path d="M8 18.4v1.8M7.2 19.3h1.6M12 19v2M11 20h2M16 18.4v1.8M15.2 19.3h1.6"/></svg>
+              <span data-i18n="weather.snow">Snow</span></button>
+          </div>
+
+          <div class="row">
+            <label for="windRange" data-i18n="label.wind">Wind strength</label>
+            <output id="windVal">0.55</output>
+          </div>
+          <input type="range" id="windRange" class="range" min="0" max="1" step="0.01" value="0.55" aria-label="Wind strength" data-i18n-attr="aria-label:label.windAria" />
+        </section>
+
+        <section class="group">
+          <h3><span data-i18n="group.machines">Machines</span><i></i></h3>
+          <div class="row">
+            <label for="engineRange" data-i18n="label.engine">Engine speed</label>
+            <output id="engineVal">1.00×</output>
+          </div>
+          <input type="range" id="engineRange" class="range" min="0" max="2.2" step="0.01" value="1" aria-label="Engine speed" data-i18n-attr="aria-label:label.engineAria" />
+          <p class="hint" id="engineHint">Main wheel 5.9 rpm · seven-cylinder radial</p>
+
+          <div class="row">
+            <label for="animRange" data-i18n="label.anim">Animation speed</label>
+            <output id="animVal">1.00×</output>
+          </div>
+          <input type="range" id="animRange" class="range" min="0" max="2.5" step="0.01" value="1" aria-label="Animation speed" data-i18n-attr="aria-label:label.animAria" />
+
+          <button class="switch-row" id="btnExplode" aria-pressed="false" title="Separate the engine assemblies (E)" data-i18n-attr="title:explode.titleAttr">
+            <span class="switch-text"><strong data-i18n="explode.title">Exploded view</strong><small data-i18n="explode.sub">Separate gear train, crank bank, turbines &amp; conduits</small></span>
+            <span class="switch"><i></i></span>
+          </button>
+          <div class="explode-meter"><i id="explodeFill"></i></div>
+        </section>
+
+        <section class="group">
+          <h3><span data-i18n="group.rendering">Rendering</span><i></i></h3>
+          <div class="row">
+            <label for="exposureRange" data-i18n="label.exposure">Exposure</label>
+            <output id="exposureVal">1.00</output>
+          </div>
+          <input type="range" id="exposureRange" class="range" min="0.6" max="1.6" step="0.01" value="1" aria-label="Environment exposure" data-i18n-attr="aria-label:label.exposureAria" />
+
+          <div class="row"><label data-i18n="label.quality">Graphics quality</label><output id="qualityVal">Balanced</output></div>
+          <div class="seg" id="qualitySeg" role="radiogroup" aria-label="Graphics quality" data-i18n-attr="aria-label:label.qualityAria">
+            <button data-quality="0" role="radio" aria-checked="false" data-i18n="quality.0">Performance</button>
+            <button data-quality="1" class="on" role="radio" aria-checked="true" data-i18n="quality.1">Balanced</button>
+            <button data-quality="2" role="radio" aria-checked="false" data-i18n="quality.2">Cinematic</button>
+          </div>
+
+          <div class="row">
+            <label for="volumeRange" data-i18n="label.volume">Sound volume</label>
+            <output id="volumeVal">65%</output>
+          </div>
+          <input type="range" id="volumeRange" class="range" min="0" max="1" step="0.01" value="0.65" aria-label="Sound volume" data-i18n-attr="aria-label:label.volumeAria" />
+        </section>
+
+        <button class="btn-reset" id="btnReset" title="Reset the experience (R)" data-i18n-attr="title:reset.title">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+          <span data-i18n="reset.text">Reset Experience</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================== info panel -->
+    <aside id="infoPanel" class="panel ui-layer info-panel" aria-live="polite" aria-label="Selected object" data-i18n-attr="aria-label:info.panelAria">
+      <button class="panel-x" id="infoClose" aria-label="Close information panel" data-i18n-attr="aria-label:info.closeAria">&times;</button>
+      <p class="eyebrow" id="infoKicker" data-i18n="info.selected">Selected</p>
+      <h2 id="infoTitle">—</h2>
+      <p class="info-sub" id="infoSubtitle"></p>
+      <div class="brass-rule"><i></i></div>
+      <p class="info-desc" id="infoDesc"></p>
+      <div class="info-actions">
+        <button class="btn-ghost" id="infoBack">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="info.back">Back to previous view</span>
+        </button>
+        <button class="btn-ghost" id="infoFocus" title="Refocus camera on this object" data-i18n-attr="title:info.focusTitle">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span data-i18n="info.focus">Refocus</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================== discover panel -->
+    <aside id="discoverPanel" class="panel ui-layer discover-panel" aria-label="Landmark index" data-i18n-attr="aria-label:discover.aria">
+      <button class="panel-x" id="discoverClose" aria-label="Close landmark index" data-i18n-attr="aria-label:discover.closeAria">&times;</button>
+      <p class="eyebrow" data-i18n="discover.eyebrow">Field Notes</p>
+      <h2 data-i18n="discover.title">Wonders of Aurelia</h2>
+      <p class="panel-lead" data-i18n="discover.lead">Choose a landmark to fly to it, or click anything that catches your eye in the world.</p>
+      <div class="discover-list" id="discoverList"></div>
+    </aside>
+
+    <!-- ===================================================== stats panel -->
+    <aside id="statsPanel" class="panel ui-layer stats-panel" aria-label="Performance statistics" data-i18n-attr="aria-label:stats.aria">
+      <div class="panel-head tight">
+        <div>
+          <p class="eyebrow" data-i18n="stats.eyebrow">Telemetry</p>
+          <h2 data-i18n="stats.title">Live Performance</h2>
+        </div>
+        <span class="live-dot" title="Measured live from the renderer" data-i18n-attr="title:stats.live"></span>
+      </div>
+      <dl class="stats-grid">
+        <div><dt data-i18n="stats.fps">FPS</dt><dd id="stFps">—</dd></div>
+        <div><dt data-i18n="stats.ms">Frame time</dt><dd id="stMs">—</dd></div>
+        <div><dt data-i18n="stats.calls">Draw calls</dt><dd id="stCalls">—</dd></div>
+        <div><dt data-i18n="stats.tris">Triangles</dt><dd id="stTris">—</dd></div>
+        <div><dt data-i18n="stats.objects">Active objects</dt><dd id="stObjects">—</dd></div>
+        <div><dt data-i18n="stats.geoms">Geometries</dt><dd id="stGeoms">—</dd></div>
+        <div><dt data-i18n="stats.textures">Textures</dt><dd id="stTextures">—</dd></div>
+        <div><dt data-i18n="stats.preset">Preset</dt><dd id="stPreset">—</dd></div>
+        <div><dt data-i18n="stats.res">Resolution</dt><dd id="stRes">—</dd></div>
+        <div><dt data-i18n="stats.renderer">Renderer</dt><dd id="stRenderer" class="small">—</dd></div>
+      </dl>
+      <p class="stats-note" data-i18n="stats.note">Values are read live from the WebGL renderer and frame timer.</p>
+    </aside>
+
+    <!-- ===================================================== tour HUD -->
+    <div id="tourHud" class="ui-layer" aria-live="polite">
+      <div class="tour-count" id="tourCount">01 / 08</div>
+      <div class="tour-text">
+        <p class="eyebrow" data-i18n="tour.eyebrow">Cinematic tour</p>
+        <h2 id="tourTitle" data-i18n="tour.initTitle">Above the Clouds</h2>
+        <p id="tourSub" data-i18n="tour.initSub">Dawn breaks over the cloud sea</p>
+      </div>
+      <div class="tour-progress"><i id="tourFill"></i></div>
+      <p class="tour-hint"><span data-i18n="tour.hint1">Drag, scroll or press</span> <kbd>Space</kbd> <span data-i18n="tour.hint2">to take the helm at any time</span></p>
+    </div>
+
+    <!-- ===================================================== bottom camera bar -->
+    <footer id="bottombar" class="ui-layer">
+      <nav class="camera-bar" aria-label="Camera viewpoints" data-i18n-attr="aria-label:foot.aria">
+        <button data-preset="hero" class="on" title="Hero view (1)" data-i18n-attr="title:preset.hero.title"><span data-i18n="preset.hero">Overview</span></button>
+        <button data-preset="tower" title="Clock tower (2)" data-i18n-attr="title:preset.tower.title"><span data-i18n="preset.tower">Horologium</span></button>
+        <button data-preset="plaza" title="Plaza (3)" data-i18n-attr="title:preset.plaza.title"><span data-i18n="preset.plaza">Plaza</span></button>
+        <button data-preset="lake" title="Lake and falls (4)" data-i18n-attr="title:preset.lake.title"><span data-i18n="preset.lake">Lake &amp; Falls</span></button>
+        <button data-preset="harbor" title="Sky harbor (5)" data-i18n-attr="title:preset.harbor.title"><span data-i18n="preset.harbor">Sky Harbor</span></button>
+        <button data-preset="underside" title="Engine underside (6)" data-i18n-attr="title:preset.underside.title"><span data-i18n="preset.underside">Underside</span></button>
+        <button data-preset="aerial" title="Aerial overview (7)" data-i18n-attr="title:preset.aerial.title"><span data-i18n="preset.aerial">Aerial</span></button>
+        <i class="bar-sep"></i>
+        <button id="barTour" class="bar-accent" title="Cinematic tour (Space)" data-i18n-attr="title:bar.tourTitle">
+          <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span data-i18n="bar.tour">Cinematic Tour</span>
+        </button>
+      </nav>
+      <p class="foot-hint"><span data-i18n="foot.hint1">Drag to orbit · Scroll to zoom · Right-drag to pan · Click a landmark to inspect ·</span> <kbd>H</kbd> <span data-i18n="foot.hint2">hides the interface</span></p>
+    </footer>
+
+    <!-- ===================================================== reveal button (presentation mode) -->
+    <button id="revealUI" class="ui-layer" title="Show interface (H)" data-i18n-attr="title:reveal.title">
+      <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+      <span data-i18n="reveal.text">Show interface</span><kbd>H</kbd>
+    </button>
+
+    <div id="toast" class="ui-layer" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript><div class="noscript">Aurelia needs JavaScript and WebGL 2 to render. Please enable JavaScript and open this page in a modern desktop browser.<br />奥蕾莉亚需要 JavaScript 与 WebGL 2 才能渲染。请启用 JavaScript，并使用现代桌面浏览器打开本页面。</div></noscript>
+</body>
+</html>
