@@ -1,0 +1,16 @@
+{
+  "name": "city-above-the-clouds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.19" },
+  "description": "A real-time, fully procedural floating clockwork city. Three.js + WebGL 2.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "vite": "8.4.4" }
+}

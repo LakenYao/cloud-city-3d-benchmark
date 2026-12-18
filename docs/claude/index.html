@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The City Above the Clouds</title>
+  <meta name="description" content="A living clockwork city, held above the weather by its engine.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23223a5e'/%3E%3Cpath d='M4 17h24l-5 5-3 1-4 5-4-5-3-1z' fill='%23e2b568'/%3E%3Cpath d='M13 17V9l3-5 3 5v8z' fill='%23f3ead8'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DREtt02A.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dqb7O-1d.css">
+</head>
+<body>
+  <canvas id="view" tabindex="-1" aria-label="The floating city. Drag to look around."></canvas>
+  <div id="ui" style="opacity:0"></div>
+  <script>
+    // Chosen before first paint: the address, then the last choice, then the browser's language.
+    { let l = new URLSearchParams(location.search).get('lang'); try { l ||= localStorage.getItem('city-language'); } catch {} if (!/^(zh|en)/.test(l ?? '')) l = navigator.language; document.documentElement.lang = /^zh/i.test(l) ? 'zh-CN' : 'en'; }
+  </script>
+  <div id="load" role="status"><h1><span lang="en">The City Above the Clouds</span><span lang="zh-CN">云上之城</span></h1><p></p><div class="bar"><i></i></div></div>
+</body>
+</html>
